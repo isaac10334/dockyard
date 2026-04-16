@@ -1,0 +1,11 @@
+{
+  "id": "dock/basic",
+  "slug": "basic",
+  "name": "Basic Dock",
+  "category": "dock",
+  "kind": "registry:block",
+  "summary": "A compact installable Dock shell with editable app-facing chrome.",
+  "description": "Basic Dock is a realistic installable source item that demonstrates how Dock UI should ship as editable source rather than as a heavy package abstraction.",
+  "packages": ["@dockyard/dock-core", "@dockyard/dock-react"],
+  "tags": ["dock", "source", "starter"]
+}

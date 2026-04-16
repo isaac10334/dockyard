@@ -1,0 +1,23 @@
+{
+  "name": "dockyard",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.3.11",
+  "workspaces": ["apps/*", "packages/*", "examples/*"],
+  "scripts": {
+    "dev": "bun --filter @dockyard/registry dev",
+    "build": "bun run build:packages && bun --filter @dockyard/registry build && bun --filter @dockyard/dock-demo build",
+    "build:packages": "bun --filter @dockyard/common build && bun --filter @dockyard/dock-core build && bun --filter @dockyard/dock-react build && bun --filter @dockyard/loom build",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "typecheck": "bun run typecheck:packages && bun --filter @dockyard/registry typecheck && bun --filter @dockyard/dock-demo typecheck",
+    "typecheck:packages": "bun --filter @dockyard/common typecheck && bun --filter @dockyard/dock-core typecheck && bun --filter @dockyard/dock-react typecheck && bun --filter @dockyard/loom typecheck",
+    "check": "bun run format:check && bun run lint && bun run typecheck"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.15.3",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "dockyard",
+  "homepage": "https://dockyard.vercel.app",
+  "items": [
+    {
+      "name": "basic",
+      "type": "registry:block",
+      "title": "Basic Dock",
+      "description": "A small installable Dock shell item.",
+      "category": "dock",
+      "path": "registry/items/dock/basic/item.json"
+    }
+  ]
+}

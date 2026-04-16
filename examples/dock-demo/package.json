@@ -1,0 +1,14 @@
+{
+  "name": "@dockyard/dock-demo",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@dockyard/common": "workspace:*",
+    "@dockyard/dock-core": "workspace:*",
+    "@dockyard/loom": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
+  }
+}
