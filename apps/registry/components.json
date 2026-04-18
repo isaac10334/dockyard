@@ -8,6 +8,7 @@
     "baseColor": "neutral",
     "cssVariables": true
   },
+  "iconLibrary": "lucide",
   "aliases": {
     "components": "@/components",
     "utils": "@/lib/utils",
@@ -15,5 +16,8 @@
     "lib": "@/lib",
     "hooks": "@/hooks"
   },
-  "iconLibrary": "lucide"
+  "registries": {
+    "@shadcn": "https://ui.shadcn.com/r/{name}.json",
+    "@loop-kit": "https://dockyard.vercel.app/r/{name}.json"
+  }
 }

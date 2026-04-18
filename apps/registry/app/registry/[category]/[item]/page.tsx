@@ -2,8 +2,8 @@ import { DemoFrame } from "@/components/site/demo-frame"
 import { SourceCodeBlock } from "@/components/site/source-code-block"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { getRegistryDemoComponent } from "@/lib/demo-registry"
 import { getRegistryItem } from "@/lib/registry"
+import { getRegistryDemoComponent } from "@loop-kit/registry-source"
 import { notFound } from "next/navigation"
 
 export default async function RegistryItemPage({
@@ -28,7 +28,7 @@ export default async function RegistryItemPage({
             <Badge variant="secondary" className="capitalize">
               {registryItem.category}
             </Badge>
-            <Badge variant="outline">{registryItem.kind}</Badge>
+            <Badge variant="outline">{registryItem.type}</Badge>
             {registryItem.tags.map((tag) => (
               <Badge key={tag} variant="outline">
                 {tag}
@@ -36,7 +36,7 @@ export default async function RegistryItemPage({
             ))}
           </div>
           <div className="space-y-3">
-            <h1 className="text-4xl font-semibold tracking-tight">{registryItem.name}</h1>
+            <h1 className="text-4xl font-semibold tracking-tight">{registryItem.title}</h1>
             <p className="max-w-3xl text-lg leading-8 text-muted-foreground">
               {registryItem.description}
             </p>
@@ -51,7 +51,7 @@ export default async function RegistryItemPage({
             <CardTitle className="text-xl">Packages touched by this item</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
-            {registryItem.packages.map((pkg) => (
+            {registryItem.dependencies.map((pkg) => (
               <p key={pkg} className="rounded-2xl bg-secondary px-4 py-3 text-sm">
                 {pkg}
               </p>

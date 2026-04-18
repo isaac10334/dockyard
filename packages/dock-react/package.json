@@ -1,15 +1,19 @@
 {
-  "name": "@dockyard/dock-react",
+  "name": "@loop-kit/dock-react",
   "version": "0.0.0",
   "type": "module",
+  "types": "./dist/dock-react/src/index.d.ts",
   "exports": {
     ".": {
-      "types": "./src/index.ts",
-      "default": "./src/index.ts"
+      "types": "./dist/dock-react/src/index.d.ts",
+      "default": "./dist/dock-react/src/index.js"
     }
   },
   "dependencies": {
-    "@dockyard/dock-core": "workspace:*",
+    "@loop-kit/common-react": "workspace:*",
+    "@loop-kit/dock": "workspace:*",
+    "@loop-kit/interaction-core": "workspace:*",
+    "@loop-kit/interaction-react": "workspace:*",
     "react": "^19.2.0"
   },
   "scripts": {

@@ -18,15 +18,14 @@ apps/
   registry/       Next.js registry, docs, and local registry endpoints
 packages/
   common/         Small shared primitives
-  dock-core/      Stable headless dock boundary
-  dock-react/     Thin React bridge for dock-core
-  loom/           Experimental runtime and rendering research
+  common-react/   React adapters for foundational primitives
+  interaction-core/ Headless target and signal runtime
+  interaction-react/ React bridge for interaction-core
+  dock/           Stable headless dock boundary
+  dock-react/     Thin React bridge for dock
 registry/
   items/          Installable source items and demos
   manifests/      Registry manifests and generated-facing metadata
-  templates/      Future starter templates
-examples/
-  dock-demo/      Tiny package-boundary proof
 tools/
   scripts/        Small repo scripts
 ```
@@ -35,15 +34,16 @@ tools/
 
 - Packages are for stable reusable engines, types, helpers, and boundaries.
 - Registry items are installable source code meant to be copied, edited, and adapted.
-- Most user-facing Dock UI belongs in `registry/items`, not in `packages/dock-core` or `packages/dock-react`.
+- Most user-facing Dock UI belongs in `registry/items`, not in `packages/dock` or `packages/dock-react`.
 - Services can live in either place:
   - package: when the behavior is foundational and stable
   - registry item: when the behavior is app-specific wiring, policy, or UI glue
 
 ## Near-Term Focus
 
-- Keep `dock-core` headless and portable.
+- Keep `dock` headless and portable.
 - Keep `dock-react` thin.
+- Keep `interaction-*` runtime-first and React-thin.
 - Build useful installable Dock source items.
 - Use the registry site as the source of truth for docs and source display.
 

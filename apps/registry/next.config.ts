@@ -2,10 +2,13 @@ import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   transpilePackages: [
-    "@dockyard/common",
-    "@dockyard/dock-core",
-    "@dockyard/dock-react",
-    "@dockyard/loom",
+    "@loop-kit/common",
+    "@loop-kit/common-react",
+    "@loop-kit/interaction-core",
+    "@loop-kit/interaction-react",
+    "@loop-kit/dock",
+    "@loop-kit/dock-react",
+    "@loop-kit/registry-source"
   ],
 }
 

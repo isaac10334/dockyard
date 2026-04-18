@@ -1,32 +1,44 @@
 "use client"
 
-import { DockProvider, useDock } from "@dockyard/dock-react"
+import {
+  createDockLayout,
+  createDockPanelId,
+  createDockState,
+  createDockTabGroup,
+} from "@loop-kit/dock"
+import { DockProvider, DockRender } from "@loop-kit/dock-react"
+
+const navigatorId = createDockPanelId("registry-basic-navigator")
+const contentId = createDockPanelId("registry-basic-content")
 
 export function BasicDock() {
   return (
-    <DockProvider>
-      <BasicDockShell />
-    </DockProvider>
-  )
-}
-
-function BasicDockShell() {
-  const { state } = useDock()
-
-  return (
-    <div className="grid gap-4 rounded-3xl border border-zinc-200 bg-white p-4 text-zinc-900 shadow-sm">
-      <header className="flex items-center justify-between rounded-2xl bg-zinc-100 px-4 py-3">
-        <div>
-          <p className="text-xs uppercase tracking-[0.18em] text-zinc-500">Dock source item</p>
-          <h3 className="text-lg font-semibold">Basic Dock</h3>
-        </div>
-        <span className="rounded-full bg-white px-3 py-1 text-xs text-zinc-500">
-          state id: {state.id}
-        </span>
-      </header>
-      <div className="rounded-2xl border border-dashed border-zinc-200 bg-zinc-50 p-6 text-sm text-zinc-600">
-        Panel chrome and composition live here in installable source, not in a monolithic package.
+    <DockProvider
+      initialState={createDockState({
+        panels: [
+          { id: navigatorId, title: "Navigator", kind: "navigator" },
+          { id: contentId, title: "Content", kind: "content" },
+        ],
+        layout: createDockLayout({
+          root: createDockTabGroup([navigatorId, contentId], contentId),
+        }),
+      })}
+      registry={{
+        navigator: () => (
+          <div className="rounded-2xl border border-border/70 p-4 text-sm text-muted-foreground">
+            Installable navigation panel
+          </div>
+        ),
+        content: () => (
+          <div className="rounded-2xl border border-border/70 p-4 text-sm text-muted-foreground">
+            Installable content panel
+          </div>
+        ),
+      }}
+    >
+      <div className="h-[28rem]">
+        <DockRender />
       </div>
-    </div>
+    </DockProvider>
   )
 }

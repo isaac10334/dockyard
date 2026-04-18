@@ -3,9 +3,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 const points = [
   "Packages are stable reusable APIs.",
   "Registry items are installable and editable source code.",
-  "dock-core is headless.",
+  "common-react and interaction-react stay adapter-only.",
+  "dock is headless.",
   "dock-react is thin.",
-  "Loom is experimental.",
+  "Runtimes own lifecycle and policies.",
 ]
 
 export function PackageCallout() {
@@ -15,7 +16,7 @@ export function PackageCallout() {
         <CardTitle className="text-xl">Boundary callout</CardTitle>
       </CardHeader>
       <CardContent>
-        <ul className="space-y-3 text-sm leading-6 text-muted-foreground">
+        <ul className="flex flex-col gap-3 text-sm leading-6 text-muted-foreground">
           {points.map((point) => (
             <li key={point}>{point}</li>
           ))}

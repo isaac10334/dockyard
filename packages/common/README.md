@@ -1,4 +1,4 @@
-# @dockyard/common
+# @loop-kit/common
 
 `common` is for broadly reusable primitives.
 

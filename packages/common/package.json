@@ -45,6 +45,7 @@
   ],
   "scripts": {
     "build": "tsc --build tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
     "prepack": "npm run build",
     "format": "prettier --write \"src/*.{ts,tsx,md}\""
   },

@@ -2304,6 +2304,7 @@ export const deferredDisposedError: DeferredDisposedError = {
  * @group Concurrency primitives
  * @see {@link createGate}
  */
+// TODO: Consider adding "reason" string, maybe snapshot instead of isOpen, maybe subscribe?
 export interface Gate<D = unknown> extends Disposable {
   readonly wait: Task<void, DeferredDisposedError, D>;
   readonly open: () => void;

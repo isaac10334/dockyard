@@ -1,0 +1,20 @@
+{
+  "name": "@loop-kit/dock",
+  "version": "0.1.1",
+  "type": "module",
+  "types": "./dist/dock/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/dock/src/index.d.ts",
+      "default": "./dist/dock/src/index.js"
+    }
+  },
+  "dependencies": {
+    "@loop-kit/common": "workspace:*",
+    "@loop-kit/interaction-core": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit"
+  }
+}
